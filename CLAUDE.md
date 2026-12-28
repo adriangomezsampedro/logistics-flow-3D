@@ -7,7 +7,7 @@ Portfolio project: a 3D dashboard of a fictional logistics company, driven by a 
 
 ## Status
 
-Phases 0 to 4 approved. Phase 5 (mobile, publishing workflow, README, ADAPTING.md) prepared, waiting for the user's approval. The website is not online until the user creates the GitHub repository; then add its address to the README.
+All phases approved. Website online since 2026-12-28: https://adriangomezsampedro.github.io/logistics-flow-3D/. Every push to `main` publishes it, so ask the user before pushing.
 
 | Phase | Scope |
 |---|---|

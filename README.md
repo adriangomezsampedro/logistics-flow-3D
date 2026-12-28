@@ -2,6 +2,8 @@
 
 A 3D dashboard of a small depot, driven by a discrete-event simulation. It answers a common question in operations: **if deliveries are too slow, what should we add: a loading dock or a truck?**
 
+**[Open the live dashboard](https://adriangomezsampedro.github.io/logistics-flow-3D/)**
+
 > **All data is simulated.** The companies are fictional and the figures come from the simulation, not from a real operation.
 
 ![Dashboard at 12 orders per hour: the trucks are marked in red as the resource that limits the flow](docs/images/dashboard.png)
