@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "id": "urban-delivery",
+  "company": {
+    "name": "Stadtkurier Demo",
+    "description": "Fictional urban delivery company with one city depot",
+    "question": "Is it better to add a dock or a truck?",
+    "fictional": true
+  },
+  "terms": {
+    "unit": { "singular": "order", "plural": "orders" },
+    "vehicle": { "singular": "truck", "plural": "trucks" },
+    "destination": { "singular": "customer", "plural": "customers" }
+  },
+  "operatingDay": {
+    "startHour": { "value": 8, "unit": "h", "source": "assumed", "note": "Opening time, used only for clock labels" },
+    "length": { "value": 12, "unit": "h", "source": "assumed", "note": "Closed hours are not simulated" }
+  },
+  "resources": {
+    "docks": { "value": 3, "unit": "docks", "source": "assumed", "note": "Project brief" },
+    "trucks": { "value": 5, "unit": "trucks", "source": "assumed", "note": "Project brief" },
+    "capacity": { "value": 6, "unit": "units/truck", "source": "assumed", "note": "Project brief" }
+  },
+  "demand": {
+    "ratePerHour": { "value": 10, "unit": "units/h", "source": "assumed", "note": "Project brief; random arrivals at a constant average rate" }
+  },
+  "loading": {
+    "mean": { "value": 45, "unit": "min", "source": "assumed", "note": "Project brief" },
+    "cv": { "value": 0.3, "unit": "ratio", "source": "assumed", "note": "Moderate variation: standard deviation of 13.5 min" }
+  },
+  "route": {
+    "mean": { "value": 90, "unit": "min", "source": "assumed", "note": "Project brief; full round trip" },
+    "cv": { "value": 0.2, "unit": "ratio", "source": "assumed", "note": "Urban traffic: standard deviation of 18 min" }
+  },
+  "deadline": { "value": 180, "unit": "min", "source": "assumed", "note": "Project brief; from arrival to delivery" },
+  "release": {
+    "rule": "full_or_max_wait",
+    "maxWait": { "value": 45, "unit": "min", "source": "assumed", "note": "Project brief; waiting time of the oldest order" }
+  },
+  "bottleneck": {
+    "occupancyThreshold": { "value": 0.85, "unit": "ratio", "source": "assumed", "note": "Rule of thumb: queues usually grow quickly above this level" },
+    "queueShareThreshold": { "value": 0.1, "unit": "ratio", "source": "assumed", "note": "Ignores queues that are only brief random peaks" },
+    "liveWindow": { "value": 240, "unit": "min", "source": "assumed", "note": "About two truck cycles; short enough to react, but it can flag temporary peaks" }
+  },
+  "simulation": {
+    "warmup": { "value": 24, "unit": "h", "source": "assumed", "note": "Discarded so that the empty start does not bias results" },
+    "horizon": { "value": 120, "unit": "h", "source": "assumed", "note": "Ten operating days, measured after the warm-up" },
+    "replications": { "value": 30, "unit": "runs", "source": "assumed", "note": "Minimum number of repetitions for the confidence intervals" },
+    "seed": 2026
+  },
+  "scenarios": {
+    "reference": {
+      "name": "No investment",
+      "overrides": {
+        "demand.ratePerHour": { "value": 12, "unit": "units/h", "source": "assumed", "note": "Growth case: 20 % above base demand" }
+      }
+    },
+    "a": {
+      "name": "Add one dock",
+      "overrides": {
+        "demand.ratePerHour": { "value": 12, "unit": "units/h", "source": "assumed", "note": "Growth case: 20 % above base demand" },
+        "resources.docks": { "value": 4, "unit": "docks", "source": "assumed", "note": "Base + 1" }
+      }
+    },
+    "b": {
+      "name": "Add one truck",
+      "overrides": {
+        "demand.ratePerHour": { "value": 12, "unit": "units/h", "source": "assumed", "note": "Growth case: 20 % above base demand" },
+        "resources.trucks": { "value": 6, "unit": "trucks", "source": "assumed", "note": "Base + 1" }
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "formatVersion": 1,
+  "id": "screw-supplier",
+  "company": {
+    "name": "Schraubenhandel Demo",
+    "description": "Fictional shop that delivers boxes of screws to local workshops",
+    "question": "Would a second dock or a fifth van speed up deliveries more?",
+    "fictional": true
+  },
+  "terms": {
+    "unit": { "singular": "box", "plural": "boxes" },
+    "vehicle": { "singular": "van", "plural": "vans" },
+    "destination": { "singular": "workshop", "plural": "workshops" }
+  },
+  "operatingDay": {
+    "startHour": { "value": 7, "unit": "h", "source": "assumed", "note": "Opening time, used only for clock labels" },
+    "length": { "value": 10, "unit": "h", "source": "assumed", "note": "Closed hours are not simulated" }
+  },
+  "resources": {
+    "docks": { "value": 1, "unit": "docks", "source": "assumed", "note": "Small shop with a single loading bay" },
+    "trucks": { "value": 4, "unit": "trucks", "source": "assumed", "note": "Small van fleet" },
+    "capacity": { "value": 12, "unit": "units/truck", "source": "assumed", "note": "Boxes per van" }
+  },
+  "demand": {
+    "ratePerHour": { "value": 21, "unit": "units/h", "source": "assumed", "note": "Set to 88 % of the theoretical dock limit of 24 boxes/h" }
+  },
+  "loading": {
+    "mean": { "value": 30, "unit": "min", "source": "assumed", "note": "Manual loading of 12 boxes, including checks" },
+    "cv": { "value": 0.3, "unit": "ratio", "source": "assumed", "note": "Moderate variation: standard deviation of 9 min" }
+  },
+  "route": {
+    "mean": { "value": 75, "unit": "min", "source": "assumed", "note": "Local round trip to several workshops" },
+    "cv": { "value": 0.25, "unit": "ratio", "source": "assumed", "note": "Traffic and unloading at workshops" }
+  },
+  "deadline": { "value": 150, "unit": "min", "source": "assumed", "note": "Same-day promise of 2.5 h; tight enough for on-time results to differ between options" },
+  "release": {
+    "rule": "full"
+  },
+  "bottleneck": {
+    "occupancyThreshold": { "value": 0.85, "unit": "ratio", "source": "assumed", "note": "Rule of thumb: queues usually grow quickly above this level" },
+    "queueShareThreshold": { "value": 0.1, "unit": "ratio", "source": "assumed", "note": "Ignores queues that are only brief random peaks" },
+    "liveWindow": { "value": 240, "unit": "min", "source": "assumed", "note": "About two van cycles; short enough to react, but it can flag temporary peaks" }
+  },
+  "simulation": {
+    "warmup": { "value": 20, "unit": "h", "source": "assumed", "note": "Discarded so that the empty start does not bias results" },
+    "horizon": { "value": 100, "unit": "h", "source": "assumed", "note": "Ten operating days, measured after the warm-up" },
+    "replications": { "value": 30, "unit": "runs", "source": "assumed", "note": "Minimum number of repetitions for the confidence intervals" },
+    "seed": 2026
+  },
+  "scenarios": {
+    "reference": {
+      "name": "No investment",
+      "overrides": {}
+    },
+    "a": {
+      "name": "Add a second dock",
+      "overrides": {
+        "resources.docks": { "value": 2, "unit": "docks", "source": "assumed", "note": "Base + 1" }
+      }
+    },
+    "b": {
+      "name": "Add a fifth van",
+      "overrides": {
+        "resources.trucks": { "value": 5, "unit": "trucks", "source": "assumed", "note": "Base + 1" }
+      }
+    }
+  }
+}
